@@ -1,0 +1,10 @@
+{
+  "name": "Remix Remix Remix Remix LearnPlay AI",
+  "description": "A voice-first AI learning companion for Indian school children aged 6 to 14, guided by Buddy the red panda.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

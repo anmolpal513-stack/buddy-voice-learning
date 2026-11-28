@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, "Nunito", system-ui, sans-serif;
+  --font-sans: "Nunito", ui-rounded, system-ui, -apple-system, sans-serif;
+  --color-ivory: #FAF7F0;
+  --color-ivory-surface: #FFFDF9;
+  --color-violet-brand: #6E4CF2;
+  --color-violet-deep: #5835D8;
+  --color-violet-soft: #EFEAFE;
+  --color-sky-accent: #0EA5E9;
+  --color-sky-soft: #E6F6FE;
+  --color-sun-accent: #F5B82E;
+  --color-sun-soft: #FEF4D6;
+  --color-ink: #241E38;
+  --color-ink-muted: #5C5574;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+@keyframes buddy-breathe {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes voice-bar {
+  0%, 100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes mic-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes star-pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.2;
+  }
+  60% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes star-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(8deg);
+  }
+}
+
+.animate-buddy-gentle {
+  animation: buddy-breathe 3.8s ease-in-out infinite;
+}
+
+.animate-voice-bar {
+  animation: voice-bar 0.9s ease-in-out infinite;
+}
+
+.animate-mic-ripple {
+  animation: mic-ripple 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-star-pop {
+  animation: star-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-star-float {
+  animation: star-float 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-buddy-gentle,
+  .animate-voice-bar,
+  .animate-mic-ripple,
+  .animate-star-pop,
+  .animate-star-float {
+    animation: none;
+  }
+}
+
+html.a11y-large-text {
+  font-size: 112.5%;
+}
+
+html.a11y-reduced-motion *,
+html.a11y-reduced-motion *::before,
+html.a11y-reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.a11y-high-contrast {
+  --color-ink: #110C22;
+  --color-ink-muted: #2F2847;
+  filter: contrast(1.08);
+}
+
